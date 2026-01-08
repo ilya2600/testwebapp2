@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Panel</title></head>
+<body>
+<h2>Add User (Admin Only)</h2>
+<form id="addUser">
+  <input name="username" placeholder="Username" required><br>
+  <input name="password" type="password" placeholder="Password" required><br>
+  <select name="role">
+    <option value="user">User</option>
+    <option value="admin">Admin</option>
+  </select><br>
+  <button type="submit">Add User</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+document.getElementById('addUser').onsubmit = async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  const res = await fetch('/admin/users', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+  document.getElementById('result').innerText = 
+    res.ok ? 'User created!' : 'Failed (are you admin?)';
+}
+</script>
+</body>
+</html>
